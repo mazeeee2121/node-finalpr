@@ -1,6 +1,5 @@
 const jwt = require('jsonwebtoken');
 const config = require('../config');
-
 const fail = (res, status, message) => res.status(status).json({ success: false, message });
 
 module.exports = (req, res, next) => {
@@ -10,6 +9,6 @@ module.exports = (req, res, next) => {
     req.user = jwt.verify(token, config.accessSecret);
     next();
   } catch {
-    fail(res, 401, 'Недействительный или просроченный токен');
+    fail(res, 401, 'Недействительный токен');
   }
 };

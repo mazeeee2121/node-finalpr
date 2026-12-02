@@ -2,9 +2,6 @@
 
 Смешной REST API-сервис, в котором студенты создают, публикуют и обсуждают оправдания для опозданий и несделанных заданий.
 
-## Стек
-Node.js 20, Express, PostgreSQL, Prisma ORM, Redis, JWT (access/refresh), Joi, Jest, Supertest, Swagger, Docker Compose.
-
 ## Возможности
 - Регистрация, вход, обновление и отзыв refresh-токенов.
 - Роли `USER` и `ADMIN`.

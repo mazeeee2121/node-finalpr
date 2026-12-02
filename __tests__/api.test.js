@@ -37,6 +37,10 @@ test('3. повторная регистрация возвращает 409', as
   expect(res.status).toBe(409);
 });
 
+beforeEach(async () => {
+  await prisma.refreshToken.deleteMany();
+});
+
 test('4. логин выдаёт access и refresh токены', async () => {
   const res = await request(app).post('/api/auth/login').send({ email: 'student@test.com', password: 'secret123' });
   expect(res.status).toBe(200);
